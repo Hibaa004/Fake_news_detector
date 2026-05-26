@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 export default function Header() {
   return (
@@ -8,11 +8,12 @@ export default function Header() {
           <span className="logo-icon">🔍</span>
           <div>
             <h1 className="logo-title">Fake News Detector</h1>
-            <p className="logo-sub">Système Multi-Agents de Vérification d'Informations</p>
+            <p className="logo-sub">Systeme multi-agents de verification d'informations</p>
           </div>
         </div>
         <div className="header-badges">
           <span className="badge badge-gemini">Groq AI</span>
+          <span className="badge badge-rag">LangGraph</span>
           <span className="badge badge-rag">RAG</span>
           <span className="badge badge-agents">3 Agents</span>
         </div>

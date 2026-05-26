@@ -3,86 +3,43 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// ─────────────────────────────────────────────
-// DEBUG
-// ─────────────────────────────────────────────
+function isMailerConfigured() {
+  return Boolean(
+    process.env.GMAIL_USER &&
+    process.env.GMAIL_APP_PASSWORD
+  );
+}
 
-console.log(
-  "MAIL USER:",
-  process.env.GMAIL_USER
-);
-
-console.log(
-  "MAIL PASS:",
-  process.env.GMAIL_APP_PASSWORD
-);
-
-// ─────────────────────────────────────────────
-// TRANSPORTER GMAIL
-// ─────────────────────────────────────────────
-
-const transporter =
-  nodemailer.createTransport({
-
+function createTransporter() {
+  return nodemailer.createTransport({
     host: "smtp.gmail.com",
-
     port: 587,
-
     secure: false,
-
     auth: {
-
-      user:
-        process.env.GMAIL_USER,
-
-      pass:
-        process.env.GMAIL_APP_PASSWORD,
+      user: process.env.GMAIL_USER,
+      pass: process.env.GMAIL_APP_PASSWORD,
     },
   });
+}
 
-// ─────────────────────────────────────────────
-// ENVOI EMAIL
-// ─────────────────────────────────────────────
-
-async function sendEmail({
-  to,
-  subject,
-  html,
-}) {
-
-  try {
-
-    const info =
-      await transporter.sendMail({
-
-        from:
-          `"Fake News Detector" <${process.env.GMAIL_USER}>`,
-
-        to,
-
-        subject,
-
-        html,
-      });
-
-    console.log(
-      "[Mailer] ✅ Email envoyé:",
-      info.messageId
-    );
-
-    return info;
-
-  } catch (error) {
-
-    console.error(
-      "[Mailer] ❌ Erreur email:",
-      error
-    );
-
-    throw error;
+async function sendEmail({ to, subject, html }) {
+  if (!isMailerConfigured()) {
+    throw new Error("Configuration email manquante");
   }
+
+  const transporter = createTransporter();
+  const info = await transporter.sendMail({
+    from: `"Fake News Detector" <${process.env.GMAIL_USER}>`,
+    to,
+    subject,
+    html,
+  });
+
+  console.log("[Mailer] Email envoye:", info.messageId);
+  return info;
 }
 
 export default {
   sendEmail,
+  isMailerConfigured,
 };

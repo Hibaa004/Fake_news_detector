@@ -306,6 +306,39 @@ body {
 .source-item a { color: var(--blue-mid); text-decoration: none; word-break: break-all; }
 .source-item a:hover { text-decoration: underline; }
 
+.workflow-summary {
+  background: var(--blue-xlight);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.workflow-summary p {
+  color: var(--gray-text);
+  font-size: .9rem;
+  margin-bottom: .35rem;
+}
+.workflow-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+.workflow-item {
+  border: 1px solid var(--blue-light);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  background: #fcfdff;
+}
+.workflow-item strong {
+  color: var(--blue-dark);
+  display: block;
+  margin-bottom: .2rem;
+}
+.workflow-item p {
+  color: var(--gray-text);
+  font-size: .82rem;
+}
+
 .result-actions {
   display:       flex;
   gap:           1rem;

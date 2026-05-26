@@ -1,251 +1,50 @@
 import dotenv from "dotenv";
-dotenv.config();
-import groq from './groqClient.js';
 import express from "express";
 import cors from "cors";
-import axios from "axios";
 
+import { runFactCheckWorkflow } from "./langgraph/factCheckWorkflow.js";
 
-import agentAnalyseur from "./agents/agent1_analyseur.js";
-import agentChercheur from "./agents/agent2_chercheur.js";
-import agentJuge from "./agents/agent3_juge.js";
-import mailer from "./services/mailer.js";
-
-console.log("GROQ =", process.env.GROQ_API_KEY);
-
-// ─────────────────────────────────────────────
-// DEBUG ENV
-// ─────────────────────────────────────────────
-
-console.log("EMAIL:", process.env.GMAIL_USER);
-console.log(
-  "PASSWORD EXISTS:",
-  !!process.env.GMAIL_APP_PASSWORD
-);
-
-// ─────────────────────────────────────────────
-// EXPRESS
-// ─────────────────────────────────────────────
+dotenv.config();
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// ─────────────────────────────────────────────
-// Gemini
-// ─────────────────────────────────────────────
-
-
-// ─────────────────────────────────────────────
-// Qdrant
-// ─────────────────────────────────────────────
-
-const QDRANT_URL =
-  process.env.QDRANT_URL ||
-  "http://localhost:6333";
-
-const COLLECTION =
-  process.env.QDRANT_COLLECTION ||
-  "fake_news_detector";
-
-// ─────────────────────────────────────────────
-// Embedding
-// ─────────────────────────────────────────────
-
-
-
-// ─────────────────────────────────────────────
-// ROUTE VERIFY
-// ─────────────────────────────────────────────
+app.get("/health", (_req, res) => {
+  res.json({
+    ok: true,
+    engine: "langgraph",
+  });
+});
 
 app.post("/verify", async (req, res) => {
-
   try {
+    const affirmation = String(req.body?.affirmation || "").trim();
+    const email = String(req.body?.email || "").trim();
 
-    const {
-      affirmation,
-      email,
-    } = req.body;
-
-    console.log(
-      "\n==================================="
-    );
-
-    console.log(
-      "AFFIRMATION:",
-      affirmation
-    );
-
-    console.log(
-      "EMAIL:",
-      email
-    );
-
-    // ─────────────────────────────
-    // AGENT 1
-    // ─────────────────────────────
-
-    const analyse =
-      await agentAnalyseur.analyser(
-        affirmation
-      );
-
-    console.log(
-      "[PIPELINE] Agent 1 OK"
-    );
-
-    // ─────────────────────────────
-    // AGENT 2
-    // ─────────────────────────────
-
-    const preuves =
-      await agentChercheur
-        .chercher(analyse);
-
-    console.log(
-      "[PIPELINE] Agent 2 OK"
-    );
-
-    // ─────────────────────────────
-    // AGENT 3
-    // ─────────────────────────────
-
-    const resultat =
-      await agentJuge
-        .juger(preuves);
-
-    console.log(
-      "[PIPELINE] Agent 3 OK"
-    );
-
-    console.log(
-      "\n===== RESULTAT ENVOYÉ FRONT ====="
-    );
-
-    console.log(
-      JSON.stringify(
-        resultat,
-        null,
-        2
-      )
-    );
-
-    // ─────────────────────────────
-    // ENVOI EMAIL
-    // ─────────────────────────────
-
-    if (email) {
-
-      try {
-
-        await mailer.sendEmail({
-
-          to: email,
-
-          subject:
-            `Résultat Fake News Detector : ${resultat.verdict}`,
-
-          html: `
-            <div style="font-family: Arial; padding: 20px;">
-
-              <h2>
-                🔎 Résultat de vérification
-              </h2>
-
-              <p>
-                <strong>Affirmation :</strong>
-                ${resultat.affirmation}
-              </p>
-
-              <p>
-                <strong>Verdict :</strong>
-                ${resultat.verdict}
-              </p>
-
-              <p>
-                <strong>Score fiabilité :</strong>
-                ${resultat.score_fiabilite}%
-              </p>
-
-              <h3>
-                📚 Sources utilisées
-              </h3>
-
-              <ul>
-                ${resultat.sources_citees
-                  .map(
-                    source => `
-                      <li>
-                        <a href="${source}">
-                          ${source}
-                        </a>
-                      </li>
-                    `
-                  )
-                  .join("")}
-              </ul>
-
-              <p>
-                ${resultat.recommandation}
-              </p>
-
-              <hr />
-
-              <p style="color: gray;">
-                Fake News Detector —
-                EMSI 2024-2025
-              </p>
-
-            </div>
-          `,
-        });
-
-        console.log(
-          "[EMAIL] ✅ envoyé avec succès"
-        );
-
-      } catch (mailError) {
-
-        console.error(
-          "[EMAIL ERROR]",
-          mailError
-        );
-      }
+    if (!affirmation) {
+      return res.status(400).json({
+        erreur: "Veuillez fournir une affirmation a verifier.",
+      });
     }
 
-    // ─────────────────────────────
-    // RESPONSE FRONT
-    // ─────────────────────────────
+    const resultat = await runFactCheckWorkflow({
+      affirmation,
+      email,
+    });
 
     return res.json(resultat);
-
   } catch (error) {
-
-    console.error(
-      "[SERVER ERROR]",
-      error
-    );
-
+    console.error("[SERVER ERROR]", error);
     return res.status(500).json({
-
-      erreur:
-        error.message ||
-        "Erreur serveur",
+      erreur: error.message || "Erreur serveur",
     });
   }
 });
 
-// ─────────────────────────────────────────────
-// START SERVER
-// ─────────────────────────────────────────────
-
-const PORT =
-  process.env.PORT || 3001;
+const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
-
-  console.log(
-    `✅ Serveur démarré sur http://localhost:${PORT}`
-  );
+  console.log(`Serveur demarre sur http://localhost:${PORT}`);
 });

@@ -1,91 +1,69 @@
-import React, { useState } from 'react';
-import VerifyForm  from './components/VerifyForm';
-import ResultCard  from './components/ResultCard';
-import StepTracker from './components/StepTracker';
-import Header      from './components/Header';
-import './App.css';
+import React, { useState } from "react";
+import VerifyForm from "./components/VerifyForm";
+import ResultCard from "./components/ResultCard";
+import StepTracker from "./components/StepTracker";
+import Header from "./components/Header";
+import "./App.css";
 
-const API = 'http://localhost:3001';
+const API = process.env.REACT_APP_API_URL || "http://localhost:3001";
 
 export default function App() {
-  const [phase,     setPhase]     = useState('idle');     // idle | loading | done | error
-  const [etape,     setEtape]     = useState('');
-  const [resultat,  setResultat]  = useState(null);
-  const [erreur,    setErreur]    = useState('');
+  const [phase, setPhase] = useState("idle");
+  const [etape, setEtape] = useState("");
+  const [resultat, setResultat] = useState(null);
+  const [erreur, setErreur] = useState("");
 
-  // ── Lancer la vérification ────────────────────────────
-async function handleVerify({ affirmation, email }) {
+  async function handleVerify({ affirmation, email }) {
+    setPhase("loading");
+    setEtape("analyse");
+    setResultat(null);
+    setErreur("");
 
-  setPhase('loading');
-  setEtape('analyse');
-  setResultat(null);
-  setErreur('');
+    const etapes = ["analyse", "recherche", "jugement", "email", "logging"];
+    let index = 0;
 
-  // Simulation progression agents
-  const timer1 = setTimeout(() => {
-    setEtape('recherche');
-  }, 3000);
+    const progressTimer = setInterval(() => {
+      index = Math.min(index + 1, etapes.length - 1);
+      setEtape(etapes[index]);
+    }, 2200);
 
-  const timer2 = setTimeout(() => {
-    setEtape('jugement');
-  }, 7000);
+    try {
+      const res = await fetch(`${API}/verify`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          affirmation,
+          email,
+        }),
+      });
 
-  const timer3 = setTimeout(() => {
-    setEtape('logging');
-  }, 10000);
+      const data = await res.json();
+      clearInterval(progressTimer);
 
-  const timer4 = setTimeout(() => {
-    setEtape('termine');
-  }, 12000);
+      if (!res.ok) {
+        throw new Error(data?.erreur || "Erreur serveur");
+      }
 
-  try {
+      setEtape("termine");
 
-    const res = await fetch(`${API}/verify`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        affirmation,
-        email,
-      }),
-    });
-
-    const data = await res.json();
-
-    console.log(data);
-
-    clearTimeout(timer1);
-    clearTimeout(timer2);
-    clearTimeout(timer3);
-    clearTimeout(timer4);
-
-    setEtape('termine');
-
-    setTimeout(() => {
-      setResultat(data);
-      setPhase('done');
-    }, 1000);
-
-  } catch (err) {
-
-    clearTimeout(timer1);
-    clearTimeout(timer2);
-    clearTimeout(timer3);
-    clearTimeout(timer4);
-
-    setPhase('error');
-    setErreur(err.message || 'Erreur réseau');
+      setTimeout(() => {
+        setResultat(data);
+        setPhase("done");
+      }, 600);
+    } catch (err) {
+      clearInterval(progressTimer);
+      setPhase("error");
+      setErreur(err.message || "Erreur reseau");
+    }
   }
-}
-
-  
 
   function handleReset() {
-    setPhase('idle');
-    setEtape('');
+    setPhase("idle");
+    setEtape("");
     setResultat(null);
-    setErreur('');
+    setErreur("");
   }
 
   return (
@@ -93,15 +71,10 @@ async function handleVerify({ affirmation, email }) {
       <Header />
 
       <main className="main">
-        {phase === 'idle' && (
-          <VerifyForm onSubmit={handleVerify} />
-        )}
+        {phase === "idle" && <VerifyForm onSubmit={handleVerify} />}
+        {phase === "loading" && <StepTracker etape={etape} />}
 
-        {phase === 'loading' && (
-          <StepTracker etape={etape} />
-        )}
-
-        {phase === 'done' && resultat && (
+        {phase === "done" && resultat && (
           <ResultCard
             resultat={resultat}
             erreur={erreur}
@@ -109,18 +82,20 @@ async function handleVerify({ affirmation, email }) {
           />
         )}
 
-        {phase === 'error' && (
+        {phase === "error" && (
           <div className="error-box">
             <span className="error-icon">⚠️</span>
             <p>{erreur}</p>
-            <button className="btn-reset" onClick={handleReset}>Réessayer</button>
+            <button className="btn-reset" onClick={handleReset}>
+              Reessayer
+            </button>
           </div>
         )}
       </main>
 
       <footer className="footer">
-        <p>Fake News Detector — Système Multi-Agents IA</p>
-        <p>Hiba KAAOUACH & Oumaima BOUMAZOUED — EMSI 2025-2026</p>
+        <p>Fake News Detector - Systeme Multi-Agents IA</p>
+        <p>Hiba KAAOUACH & Oumaima BOUMAZOUED - EMSI 2025-2026</p>
       </footer>
     </div>
   );

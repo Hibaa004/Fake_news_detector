@@ -1,0 +1,53 @@
+AFFIRMATION :
+Le COVID-19 est causé par un virus
+
+DATE :
+20/05/2026 16:50:15
+
+========================================
+SOURCES UTILISÉES
+========================================
+
+https://www.inrae.fr/covid-19/mieux-comprendre-epidemie
+https://www.mayoclinic.org/diseases-conditions/coronavirus/symptoms-causes/syc-20479963
+https://www.vidal.fr/maladies/voies-respiratoires/coronavirus-covid-19.html
+https://www.merckmanuals.com/fr-ca/accueil/les-faits-en-bref-infections/covid-19/covid-19
+https://www.cdc.gov/covid/about/index.html
+https://www.unicef.org/wca/fr/coronavirus-cest-quoi
+https://www.canada.ca/fr/sante-publique/services/maladies/2019-nouveau-coronavirus/symptomes.html
+https://anrs.fr/recherche/maladies-pathogenes/covid-19/
+https://www.msdmanuals.com/fr/accueil/les-faits-en-bref-infections/covid-19/covid-19
+https://www.medecinesciences.org/articles/medsci/full_html/2022/06/msc220021/msc220021.html
+https://www.pasteur.fr/fr/centre-medical/fiches-maladies/covid-19-virus-sars-cov-2
+https://fr.wikipedia.org/wiki/Maladie_%C3%A0_coronavirus_2019
+https://en.wikipedia.org/wiki/COVID-19
+https://www.cdc.gov/covid/index.html
+https://linuxfr.org/users/liorel/journaux/ce-virus-qui-vous-hante
+https://www.dhnet.be/actu/monde/2026/05/08/hantavirus-dautres-cas-possibles-selon-loms-mais-un-risque-limite-lorigine-de-la-contagion-reste-inconnu-6YCS5IE6IZFXDGTYVMFUYIVLI4/
+https://www.journaldugeek.com/2026/05/15/hantavirus-5-ans-apres-le-covid-une-nouvelle-penurie-de-masques-inquiete/
+https://www.presse-citron.net/hollywood-grande-revolution-ia-petard-mouille-prophetes-tech/
+https://www.frandroid.com/marques/microsoft/3101345_microsoft-teams-supprime-une-fonction-nee-du-covid-et-se-recentre-sur-lessentiel
+https://www.huffingtonpost.fr/tech-futurs/video/l-hantavirus-rappelle-des-souvenirs-aux-utilisateurs-de-tiktok-et-ils-s-en-amusent_263602.html
+https://www.slate.fr/sante/hantavirus-mode-transmission-ignorance-erreurs-covid-autorites-sanitaires
+https://www.presse-citron.net/scientifiques-plastique-capable-detruire-virus-nouvelle-arme-pandemies/
+https://www.presse-citron.net/hantavirus-erreur-qui-a-certainement-conduit-a-lepidemie-selon-les-experts/
+https://www.presse-citron.net/epidemie-bord-dun-navire-croisiere-fait-plusieurs-morts-enquete-cours-causes-propagation-rapide/
+https://www.lesnumeriques.com/antivirus/pc-lent-ou-infecte-bitdefender-antivirus-plus-protege-sans-ralentir-votre-machine-n256001.html
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7378507/
+https://www.pasteur.fr/fr/sars-cov-2-covid-19-institut-pasteur
+https://www.inrs.fr/publications/bdd/eficatt/fiche.html?refINRS=EFICATT_Covid-19
+https://www.woah.org/fileadmin/Home/fr/Our_scientific_expertise/docs/pdf/COV-19/F_Factsheet_SARS-CoV-2.pdf
+https://www.inrs.fr/publications/bdd/eficatt/fiche.html?refINRS=EFICATT_Infection%20%C3%A0%20coronavirus%20MERS-CoV
+https://fr.wikipedia.org/wiki/SARS-CoV-2
+https://data.who.int/dashboards/covid19/cases
+https://ourworldindata.org/coronavirus
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7470595/
+https://www.un.org/en/coronavirus
+https://covid19.ca.gov/
+https://fr.wikipedia.org/wiki/Virus
+https://www.ncbi.nlm.nih.gov/labs/virus/vssi/
+https://www.genome.gov/genetics-glossary/Virus
+https://hmsc.harvard.edu/online-exhibits/world-viruses/
+https://medlineplus.gov/viralinfections.html
+https://www.mdpi.com/journal/viruses
+https://viralzone.expasy.org/678

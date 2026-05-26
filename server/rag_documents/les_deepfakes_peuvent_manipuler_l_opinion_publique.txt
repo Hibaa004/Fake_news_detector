@@ -1,0 +1,24 @@
+AFFIRMATION :
+Les deepfakes peuvent manipuler l’opinion publique
+
+DATE :
+20/05/2026 16:53:22
+
+========================================
+SOURCES UTILISÉES
+========================================
+
+https://www.unesco.org/fr/articles/les-deepfakes-et-la-crise-du-savoir
+https://kdb-associes.ch/blog/deepfakes-menace-pour-votre-e-reputation
+https://www.cnil.fr/fr/hypertrucage-deepfake
+https://fr.wikipedia.org/wiki/Deepfake
+https://www.app.asso.fr/propriete-intellectuelle/deepfake-enjeux-techniques-juridiques-et-ethiques.html
+https://www.recordedfuture.com/fr/research/targets-objectives-emerging-tactics-political-deepfakes
+https://www.polytechnique-insights.com/tribunes/digital/le-fleau-des-manipulations-comment-lutter-contre-les-deep-fakes/
+https://www.facebook.com/loobnan/posts/la-manipulation-de-lopinion-publique-par-les-fausses-imagesapr%C3%A8s-les-fakes-news-/1008348921324667/
+https://www.orsys.fr/orsys-lemag/Glossaire/deepfake-%F0%9F%94%B4%F0%9F%8E%AD-manipulation/
+https://www.youtube.com/watch?v=hq0JKcrsyz0
+http://centredecrise.be/fr/risques-en-belgique/risques-pour-la-securite/desinformation/desinformation-et-influence-pendant-les
+https://www.gao.gov/assets/gao-20-379sp.pdf
+https://www.sciencedirect.com/science/article/abs/pii/S0148296322008335
+https://www.unit21.ai/fraud-aml-dictionary/deepfake
